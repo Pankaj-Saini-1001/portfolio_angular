@@ -35,14 +35,29 @@ export class HeroComponent implements OnDestroy {
 
   private ctx: gsap.Context | null = null;
   private phaseTimer?: any;
+  private roleCycleTimer?: any;
   private animFrameId?: number;
   private resizeHandler?: () => void;
-  readonly phaseDurationSec = 5.5; // 5.5s per phase
+  private cardMouseMoveHandler?: (e: MouseEvent) => void;
+  private cardMouseLeaveHandler?: () => void;
+  private hoverListeners: Array<{ el: HTMLElement; enter: () => void }> = [];
+  
+  readonly phaseDurationSec = 6.0; // 6s per phase
+  
+  private readonly roles = [
+    'Full Stack Developer.',
+    'Angular & React Architect.',
+    'NestJS & Node Specialist.',
+    'Distributed Systems Dev.'
+  ];
+  private currentRoleIndex = 0;
 
   constructor() {
     afterNextRender(() => {
       this.ctx = gsap.context(() => {
         this.initAmbientImageAndCanvas();
+        this.initHeroPortraitCard3D();
+        this.initShufflingTextAnimations();
         this.startPhaseTimer();
         this.animatePhaseIn(1);
       });
@@ -53,6 +68,9 @@ export class HeroComponent implements OnDestroy {
     if (this.phaseTimer) {
       clearTimeout(this.phaseTimer);
     }
+    if (this.roleCycleTimer) {
+      clearInterval(this.roleCycleTimer);
+    }
     if (isPlatformBrowser(this.platformId)) {
       if (this.animFrameId) {
         cancelAnimationFrame(this.animFrameId);
@@ -60,6 +78,15 @@ export class HeroComponent implements OnDestroy {
       if (this.resizeHandler) {
         window.removeEventListener('resize', this.resizeHandler);
       }
+      const card = document.querySelector('.hero-portrait-card') as HTMLElement;
+      if (card) {
+        if (this.cardMouseMoveHandler) card.removeEventListener('mousemove', this.cardMouseMoveHandler);
+        if (this.cardMouseLeaveHandler) card.removeEventListener('mouseleave', this.cardMouseLeaveHandler);
+      }
+      for (const listener of this.hoverListeners) {
+        listener.el.removeEventListener('mouseenter', listener.enter);
+      }
+      this.hoverListeners = [];
       this.ctx?.revert();
     }
   }
@@ -136,11 +163,11 @@ export class HeroComponent implements OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
 
     if (phase === 1) {
-      // 3D Perspective Headline Rise
+      // Smooth Fade Headline Rise
       gsap.fromTo(
         '.phase-1-headline',
-        { opacity: 0, y: 40, rotateX: 18, transformPerspective: 800, transformOrigin: '50% 100%' },
-        { opacity: 1, y: 0, rotateX: 0, duration: 0.85, ease: 'power3.out' }
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' }
       );
       // Subtitle smooth glide
       gsap.fromTo(
@@ -154,12 +181,17 @@ export class HeroComponent implements OnDestroy {
         { opacity: 0, y: 16, scale: 0.94 },
         { opacity: 1, y: 0, scale: 1, duration: 0.65, delay: 0.25, ease: 'back.out(1.5)' }
       );
-      // Mini Portrait Badge Card float from right
+      // Mini Portrait Badge Card float from right with 3D turn
       gsap.fromTo(
-        '.phase-1-portrait',
-        { opacity: 0, x: 35, scale: 0.96 },
-        { opacity: 1, x: 0, scale: 1, duration: 0.85, delay: 0.1, ease: 'power3.out' }
+        '.hero-portrait-card',
+        { opacity: 0, x: 50, scale: 0.88, rotateY: 20, transformPerspective: 1000 },
+        { opacity: 1, x: 0, scale: 1, rotateY: 0, duration: 1.0, delay: 0.1, ease: 'power3.out' }
       );
+      // Trigger instant scramble on headline role text
+      const roleEl = document.querySelector('.hero-shuffling-text') as HTMLElement;
+      if (roleEl) {
+        this.scrambleText(roleEl, this.roles[this.currentRoleIndex], 900);
+      }
     } else if (phase === 2) {
       // Masked Kinetic Lines Word Slide
       gsap.fromTo(
@@ -199,6 +231,186 @@ export class HeroComponent implements OnDestroy {
         { opacity: 1, y: 0, scale: 1, duration: 0.65, delay: 0.25, ease: 'back.out(1.6)' }
       );
     }
+  }
+
+  // =========================================================================
+  // SHUFFLING / SCRAMBLER TEXT ENGINE
+  // =========================================================================
+  private scrambleText(
+    element: HTMLElement,
+    targetText: string,
+    durationMs: number = 800,
+    onComplete?: () => void
+  ) {
+    if (!isPlatformBrowser(this.platformId) || !element) return;
+
+    const chars = '!<>-_\\/[]{}—=+*^?#0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    const length = targetText.length;
+    let frame = 0;
+    const totalFrames = Math.max(12, Math.round(durationMs / 30));
+
+    // Cancel existing scramble interval on this element
+    if ((element as any).__scrambleTimer) {
+      clearInterval((element as any).__scrambleTimer);
+    }
+
+    (element as any).__scrambleTimer = setInterval(() => {
+      frame++;
+      const progress = frame / totalFrames;
+      const resolvedCount = Math.floor(progress * length);
+
+      let output = '';
+      for (let i = 0; i < length; i++) {
+        if (i < resolvedCount) {
+          output += targetText[i];
+        } else if (targetText[i] === ' ') {
+          output += ' ';
+        } else {
+          output += chars[Math.floor(Math.random() * chars.length)];
+        }
+      }
+      element.textContent = output;
+
+      if (frame >= totalFrames) {
+        clearInterval((element as any).__scrambleTimer);
+        element.textContent = targetText;
+        (element as any).__scrambleTimer = null;
+        onComplete?.();
+      }
+    }, 30);
+  }
+
+  private initShufflingTextAnimations() {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const roleEl = document.querySelector('.hero-shuffling-text') as HTMLElement;
+    const statusEl = document.querySelector('.hero-status-text') as HTMLElement;
+    const namePillEl = document.querySelector('.hero-name-pill') as HTMLElement;
+
+    // 1. Initial scramble on load for role text
+    if (roleEl) {
+      this.scrambleText(roleEl, this.roles[0], 900);
+
+      // Periodic role shuffling every 3.8 seconds
+      this.roleCycleTimer = setInterval(() => {
+        if (this.currentPhase() !== 1) return;
+        this.currentRoleIndex = (this.currentRoleIndex + 1) % this.roles.length;
+        this.scrambleText(roleEl, this.roles[this.currentRoleIndex], 850);
+      }, 3800);
+
+      // Hover trigger: scrambles to next role instantly
+      const onRoleEnter = () => {
+        this.currentRoleIndex = (this.currentRoleIndex + 1) % this.roles.length;
+        this.scrambleText(roleEl, this.roles[this.currentRoleIndex], 700);
+      };
+      roleEl.addEventListener('mouseenter', onRoleEnter);
+      this.hoverListeners.push({ el: roleEl, enter: onRoleEnter });
+    }
+
+    // 2. Status text scrambler
+    if (statusEl) {
+      const statusText = statusEl.dataset['text'] || statusEl.textContent?.trim() || 'Ready for Software Engineering Roles';
+      const onStatusEnter = () => {
+        this.scrambleText(statusEl, statusText, 650);
+      };
+      statusEl.addEventListener('mouseenter', onStatusEnter);
+      this.hoverListeners.push({ el: statusEl, enter: onStatusEnter });
+    }
+
+    // 3. City/Name Pill scrambler
+    if (namePillEl) {
+      const pillText = namePillEl.dataset['text'] || namePillEl.textContent?.trim() || 'PANKAJ.SAINI';
+      const onPillEnter = () => {
+        this.scrambleText(namePillEl, pillText, 550);
+      };
+      namePillEl.addEventListener('mouseenter', onPillEnter);
+      this.hoverListeners.push({ el: namePillEl, enter: onPillEnter });
+    }
+  }
+
+  // =========================================================================
+  // 3D RIGHT PORTRAIT CARD: FLOATING LEVITATION & PARALLAX MOUSE TILT
+  // =========================================================================
+  private initHeroPortraitCard3D() {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const card = document.querySelector('.hero-portrait-card') as HTMLElement;
+    if (!card) return;
+
+    // 1. Continuous smooth floating levitation tween
+    gsap.to(card, {
+      y: -14,
+      rotateZ: 0.8,
+      duration: 3.2,
+      ease: 'sine.inOut',
+      yoyo: true,
+      repeat: -1
+    });
+
+    // 2. Continuous rotating ambient aura ring
+    const glowRing = card.querySelector('.portrait-glow-ring') as HTMLElement;
+    if (glowRing) {
+      gsap.to(glowRing, {
+        rotation: 360,
+        duration: 20,
+        ease: 'none',
+        repeat: -1
+      });
+    }
+
+    // 3. High-performance 3D mouse parallax tilt
+    const portraitImg = card.querySelector('.portrait-img') as HTMLElement;
+
+    this.cardMouseMoveHandler = (e: MouseEvent) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+      const y = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+
+      const rotateX = -y * 14;
+      const rotateY = x * 14;
+
+      gsap.to(card, {
+        rotateX,
+        rotateY,
+        scale: 1.03,
+        duration: 0.35,
+        ease: 'power2.out',
+        transformPerspective: 1000
+      });
+
+      if (portraitImg) {
+        gsap.to(portraitImg, {
+          scale: 1.10,
+          x: -x * 10,
+          y: -y * 10,
+          duration: 0.45,
+          ease: 'power2.out'
+        });
+      }
+    };
+
+    this.cardMouseLeaveHandler = () => {
+      gsap.to(card, {
+        rotateX: 0,
+        rotateY: 0,
+        scale: 1,
+        duration: 0.7,
+        ease: 'power3.out'
+      });
+
+      if (portraitImg) {
+        gsap.to(portraitImg, {
+          scale: 1,
+          x: 0,
+          y: 0,
+          duration: 0.7,
+          ease: 'power3.out'
+        });
+      }
+    };
+
+    card.addEventListener('mousemove', this.cardMouseMoveHandler, { passive: true });
+    card.addEventListener('mouseleave', this.cardMouseLeaveHandler);
   }
 
   private initAmbientImageAndCanvas() {
@@ -250,7 +462,6 @@ export class HeroComponent implements OnDestroy {
         for (const p of particles) {
           p.x += p.vx;
           p.y += p.vy;
-
           if (p.x < 0) p.x = canvas.width;
           if (p.x > canvas.width) p.x = 0;
           if (p.y < 0) p.y = canvas.height;
