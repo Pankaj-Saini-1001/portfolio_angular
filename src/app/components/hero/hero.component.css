@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Video Wrapper Transition */
+#hero-video-wrapper {
+  will-change: transform, border-radius;
+  transform-origin: center center;
+}
+
+#hero-bg-image,
+#hero-bg-video {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Phase Container Overlay */
+.phase-container {
+  will-change: transform, opacity;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Kinetic Line Masks for Phase 2 */
+.kinetic-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.kinetic-line {
+  will-change: transform, opacity;
+  display: block;
+}
+
+/* Focus Expansion Headline for Phase 3 */
+.focus-headline {
+  will-change: letter-spacing, opacity, transform;
+}
+
+/* GPU-Accelerated Smooth Progress Bar Keyframe */
+@keyframes progressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.progress-bar-active {
+  animation: progressFill 5.5s linear forwards;
+  will-change: width;
+}
+
+/* Ambient glow breathing */
+@keyframes ambientBreath {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.15) translate(20px, -15px);
+    opacity: 0.25;
+  }
+}

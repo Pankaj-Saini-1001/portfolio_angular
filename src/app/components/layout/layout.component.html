@@ -1,0 +1,17 @@
+<div class="layout-wrapper relative min-h-screen bg-[#030303] text-zinc-100 selection:bg-emerald-500 selection:text-black">
+  <!-- Global Background Grid Texture -->
+  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+
+  <!-- Floating Capsule Navbar Component (Scroll-Adaptive Morphing) -->
+  <app-nav></app-nav>
+
+  <!-- Static Hero Viewport (Fixed at top: 0, z-index: 10, completely static while scrolling) -->
+  <div id="hero-pinned-wrapper" class="fixed top-0 left-0 w-full h-screen z-10 overflow-hidden pointer-events-auto">
+    <app-hero (liftCurtain)="onCurtainLift()"></app-hero>
+  </div>
+
+  <!-- Overlapping Curtain Section (Slides UP OVER the static hero on scroll) -->
+  <main id="curtain-stage" class="relative z-20 w-full mt-[100vh]">
+    <app-content></app-content>
+  </main>
+</div>

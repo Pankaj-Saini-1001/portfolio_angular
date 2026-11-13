@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.layout-wrapper {
+  background-color: var(--bg-pure, #030303);
+}
+
+/*
+ * Static Hero Viewport — FIXED in place.
+ * Remains 100% static in the background while user scrolls down from top.
+ */
+#hero-pinned-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+  z-index: 10;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+/*
+ * Curtain Stage — sits in normal document flow at margin-top: 100vh.
+ * As the user scrolls from top, the content naturally slides UP directly
+ * OVER the static hero, creating the authentic curtain reveal effect.
+ */
+#curtain-stage {
+  position: relative;
+  z-index: 20;
+  margin-top: 100vh;
+  margin-top: 100dvh;
+  will-change: transform;
+}

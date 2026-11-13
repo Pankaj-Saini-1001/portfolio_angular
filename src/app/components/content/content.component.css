@@ -1,0 +1,309 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* Curtain Section Layer with Rounded Top Corners & Deep Elevation */
+#curtain,
+.curtain-content {
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.85), 0 -8px 25px rgba(0, 0, 0, 0.6);
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(14, 14, 18, 0.98) 0%, #030303 90px, #030303 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  will-change: transform;
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Stat card glow effect */
+.stat-card {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.2);
+}
+
+.stat-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  opacity: 0.5;
+}
+
+.stat-card:hover .stat-glow {
+  opacity: 1;
+}
+
+/* Timeline Styling */
+.timeline-line {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.6) 0%, rgba(39, 39, 42, 0.8) 100%);
+}
+
+.timeline-dot {
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+}
+
+.timeline-node {
+  transition: transform 0.3s ease;
+}
+
+.timeline-node:hover .timeline-dot-inactive {
+  background-color: #06b6d4;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.7);
+}
+
+/* Project and Solution Cards */
+.solution-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.solution-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(16, 185, 129, 0.15);
+}
+
+.tech-badge {
+  transition: all 0.25s ease;
+}
+
+.tech-badge:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+/* Skill pills in Tech Stack */
+.skill-pill {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-pill:hover {
+  transform: translateX(4px);
+  background: rgba(24, 24, 27, 0.9);
+}
+
+/* Footer social buttons */
+.footer-social-btn {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-social-btn:hover {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+/* ========================================================================= */
+/* LIGHT MODE STYLING (Curtain & Content adapt, Hero remains dark)           */
+/* ========================================================================= */
+:host-context([data-theme="light"]) #curtain,
+:host-context(.light-theme) #curtain,
+:host-context([data-theme="light"]) .curtain-content,
+:host-context(.light-theme) .curtain-content {
+  background: #f8fafc;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.16), 0 -4px 16px rgba(0, 0, 0, 0.06);
+  color: #0f172a;
+}
+
+/* Section Dividers */
+:host-context([data-theme="light"]) section,
+:host-context(.light-theme) section {
+  border-top-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Headings in Light Mode */
+:host-context([data-theme="light"]) h2,
+:host-context(.light-theme) h2,
+:host-context([data-theme="light"]) h3,
+:host-context(.light-theme) h3,
+:host-context([data-theme="light"]) h4,
+:host-context(.light-theme) h4 {
+  color: #0f172a !important;
+}
+
+/* Text Overrides in Light Mode */
+:host-context([data-theme="light"]) .text-white,
+:host-context(.light-theme) .text-white {
+  color: #0f172a !important;
+}
+
+:host-context([data-theme="light"]) .text-zinc-400,
+:host-context(.light-theme) .text-zinc-400,
+:host-context([data-theme="light"]) .text-zinc-500,
+:host-context(.light-theme) .text-zinc-500 {
+  color: #64748b !important;
+}
+
+:host-context([data-theme="light"]) .text-zinc-300,
+:host-context(.light-theme) .text-zinc-300 {
+  color: #334155 !important;
+}
+
+/* Glass Cards in Light Mode */
+:host-context([data-theme="light"]) .glass-card,
+:host-context(.light-theme) .glass-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #0f172a;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+}
+
+:host-context([data-theme="light"]) .glass-card:hover,
+:host-context(.light-theme) .glass-card:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 20px 35px -10px rgba(16, 185, 129, 0.15), 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Stat Cards in Light Mode */
+:host-context([data-theme="light"]) .stat-card,
+:host-context(.light-theme) .stat-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Timeline in Light Mode */
+:host-context([data-theme="light"]) .timeline-line,
+:host-context(.light-theme) .timeline-line {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.7) 0%, rgba(203, 213, 225, 0.8) 100%);
+}
+
+:host-context([data-theme="light"]) .timeline-dot-inactive,
+:host-context(.light-theme) .timeline-dot-inactive {
+  background-color: #94a3b8;
+  box-shadow: 0 0 0 4px #ffffff;
+}
+
+:host-context([data-theme="light"]) .timeline-dot,
+:host-context(.light-theme) .timeline-dot {
+  box-shadow: 0 0 0 4px #ffffff, 0 0 12px rgba(16, 185, 129, 0.6);
+}
+
+/* Badges in Light Mode */
+:host-context([data-theme="light"]) .bg-zinc-800,
+:host-context(.light-theme) .bg-zinc-800,
+:host-context([data-theme="light"]) .bg-zinc-900,
+:host-context(.light-theme) .bg-zinc-900 {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+  border-color: #e2e8f0 !important;
+}
+
+:host-context([data-theme="light"]) .tech-badge,
+:host-context(.light-theme) .tech-badge {
+  background: #f8fafc !important;
+  color: #334155 !important;
+  border-color: #e2e8f0 !important;
+}
+
+:host-context([data-theme="light"]) .tech-badge:hover,
+:host-context(.light-theme) .tech-badge:hover {
+  background: #f1f5f9 !important;
+  border-color: #10b981 !important;
+  color: #059669 !important;
+}
+
+/* Skill Pills in Light Mode */
+:host-context([data-theme="light"]) .skill-pill,
+:host-context(.light-theme) .skill-pill {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+:host-context([data-theme="light"]) .skill-pill:hover,
+:host-context(.light-theme) .skill-pill:hover {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Footer - Default (Dark Mode) */
+.portfolio-footer {
+  background-color: #030303;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.footer-orb {
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+.footer-brand-name {
+  color: #ffffff;
+}
+
+.footer-bio-text {
+  color: #71717a;
+}
+
+.footer-social-btn {
+  background: rgba(24, 24, 27, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e4e4e7;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-social-btn:hover {
+  border-color: #10b981;
+  color: #10b981;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.footer-bottom-bar {
+  border-top-color: rgba(255, 255, 255, 0.08);
+  color: #71717a;
+}
+
+/* Footer in Light Mode */
+:host-context([data-theme="light"]) .portfolio-footer,
+:host-context(.light-theme) .portfolio-footer {
+  background-color: #f1f5f9 !important;
+  border-top-color: #e2e8f0 !important;
+}
+
+:host-context([data-theme="light"]) .footer-orb,
+:host-context(.light-theme) .footer-orb {
+  background-color: rgba(16, 185, 129, 0.05);
+}
+
+:host-context([data-theme="light"]) .footer-brand-name,
+:host-context(.light-theme) .footer-brand-name {
+  color: #0f172a !important;
+}
+
+:host-context([data-theme="light"]) .footer-bio-text,
+:host-context(.light-theme) .footer-bio-text {
+  color: #64748b !important;
+}
+
+:host-context([data-theme="light"]) .footer-social-btn,
+:host-context(.light-theme) .footer-social-btn {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+:host-context([data-theme="light"]) .footer-social-btn:hover,
+:host-context(.light-theme) .footer-social-btn:hover {
+  border-color: #10b981 !important;
+  color: #059669 !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+:host-context([data-theme="light"]) .footer-bottom-bar,
+:host-context(.light-theme) .footer-bottom-bar {
+  border-top-color: #e2e8f0 !important;
+  color: #64748b !important;
+}

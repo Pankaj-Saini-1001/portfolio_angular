@@ -1,0 +1,216 @@
+<!-- Fixed Header Container with Scroll-Adaptive Morphing -->
+<header
+  id="main-nav-header"
+  class="fixed left-0 w-full z-50 px-4 md:px-8 lg:px-12 pointer-events-none transition-all duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+  [class.top-0]="!isScrolled()"
+  [class.top-3]="isScrolled()"
+  [class.header-default]="!isScrolled()"
+  [class.header-scrolled]="isScrolled()"
+>
+  <div class="max-w-7xl mx-auto h-full flex items-center justify-between">
+
+    <!-- 1. Left Pod: Brand Logo with 'P' in Box (height: 77px -> 55px) -->
+    <div class="brand-pod pointer-events-auto flex items-center">
+      <button
+        (click)="scrollToTop()"
+        type="button"
+        class="brand-link flex items-center gap-3 cursor-pointer group focus:outline-none"
+        aria-label="Pankaj Saini - Home"
+      >
+        <div
+          class="logo-container flex items-center transition-all duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+          [style.height.px]="isScrolled() ? 55 : 77"
+        >
+          <div class="logo-box h-full flex items-center gap-3 group-hover:scale-105 transition-transform duration-300">
+            <!-- Distinctive 'P' in Box -->
+            <div
+              class="logo-p-box rounded-xl bg-gradient-to-br from-emerald-500/20 via-zinc-950 to-black border border-emerald-500/40 flex items-center justify-center font-mono font-extrabold text-emerald-400 shadow-[0_0_18px_rgba(16,185,129,0.25)] transition-all duration-300 group-hover:border-emerald-400 group-hover:shadow-[0_0_25px_rgba(16,185,129,0.45)] group-hover:rotate-3"
+              [style.width.px]="isScrolled() ? 38 : 46"
+              [style.height.px]="isScrolled() ? 38 : 46"
+              [style.fontSize.px]="isScrolled() ? 17 : 21"
+            >
+              P
+            </div>
+            
+            <div class="flex flex-col text-left">
+              <span
+                class="brand-name font-mono font-bold tracking-tight transition-all duration-[350ms]"
+                [class.text-white]="!isScrolled() || isDark()"
+                [class.text-slate-900]="isScrolled() && !isDark()"
+                [class.text-base]="!isScrolled()"
+                [class.text-sm]="isScrolled()"
+              >
+                Pankaj Saini
+              </span>
+              <span
+                class="brand-subtitle text-[10px] font-mono tracking-wider uppercase transition-opacity duration-300"
+                [class.text-emerald-400]="!isScrolled() || isDark()"
+                [class.text-emerald-600]="isScrolled() && !isDark()"
+                [class.opacity-100]="!isScrolled()"
+                [class.opacity-80]="isScrolled()"
+              >
+                Full Stack Architect
+              </span>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- 2. Center Pod: Navigation Links with 2px Accent Underline -->
+    <nav
+      class="nav-center-pod pointer-events-auto hidden md:flex items-center gap-8 px-7 py-3 transition-all duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+      [class.capsule-scrolled]="isScrolled() && isDark()"
+      [class.capsule-scrolled-light]="isScrolled() && !isDark()"
+      [class.capsule-default]="!isScrolled()"
+    >
+      <a
+        (click)="scrollToSection($event, 'experience')"
+        href="#experience"
+        class="nav-anchor text-xs font-mono font-medium transition-colors cursor-pointer relative py-1"
+        [class.text-zinc-300]="!isScrolled() || isDark()"
+        [class.hover:text-white]="!isScrolled() || isDark()"
+        [class.text-slate-700]="isScrolled() && !isDark()"
+        [class.hover:text-slate-950]="isScrolled() && !isDark()"
+      >
+        <span class="flex items-center gap-1.5">
+          <span>./experience</span>
+        </span>
+        <span class="accent-underline"></span>
+      </a>
+
+      <a
+        (click)="scrollToSection($event, 'projects')"
+        href="#projects"
+        class="nav-anchor text-xs font-mono font-medium transition-colors cursor-pointer relative py-1"
+        [class.text-zinc-300]="!isScrolled() || isDark()"
+        [class.hover:text-white]="!isScrolled() || isDark()"
+        [class.text-slate-700]="isScrolled() && !isDark()"
+        [class.hover:text-slate-950]="isScrolled() && !isDark()"
+      >
+        <span class="flex items-center gap-1.5">
+          <span>./architectures</span>
+        </span>
+        <span class="accent-underline"></span>
+      </a>
+
+      <a
+        (click)="scrollToSection($event, 'stack')"
+        href="#stack"
+        class="nav-anchor text-xs font-mono font-medium transition-colors cursor-pointer relative py-1"
+        [class.text-zinc-300]="!isScrolled() || isDark()"
+        [class.hover:text-white]="!isScrolled() || isDark()"
+        [class.text-slate-700]="isScrolled() && !isDark()"
+        [class.hover:text-slate-950]="isScrolled() && !isDark()"
+      >
+        <span class="flex items-center gap-1.5">
+          <span>./stack</span>
+        </span>
+        <span class="accent-underline"></span>
+      </a>
+    </nav>
+
+    <!-- 3. Right Pod: Theme Toggle + Capsule CTA Button ("Hire Me ↗") -->
+    <div class="cta-pod pointer-events-auto flex items-center gap-3">
+      <!-- Light / Dark Mode Toggle Button (Placed before "Hire Me") -->
+      <button
+        (click)="toggleTheme()"
+        type="button"
+        [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+        [title]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+        class="theme-toggle-btn relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer group focus:outline-none"
+        [ngClass]="isDark() ? 'bg-zinc-900/80 border border-white/15 text-amber-400 hover:border-amber-400/50 hover:bg-zinc-800/90 shadow-[0_0_15px_rgba(251,191,36,0.15)]' : 'bg-white/90 border border-slate-200 text-amber-500 hover:border-amber-500 hover:bg-white shadow-[0_4px_12px_rgba(0,0,0,0.08)]'"
+      >
+        @if (isDark()) {
+          <!-- Sun Icon (when Dark Mode is active) -->
+          <svg class="w-4 h-4 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        } @else {
+          <!-- Moon Icon (when Light Mode is active) -->
+          <svg class="w-4 h-4 text-indigo-600 transition-transform duration-500 group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        }
+      </button>
+
+      <!-- Capsule CTA Button ("Hire Me ↗") -->
+      <a
+        href="mailto:mrpankajsaini1001@gmail.com"
+        class="cta-capsule-btn group flex items-center gap-2.5 px-5 py-2.5 rounded-full font-mono font-bold text-xs text-white transition-all duration-300 cursor-pointer border"
+        [class.bg-emerald-600]="!isScrolled()"
+        [class.hover:bg-emerald-500]="!isScrolled()"
+        [class.border-emerald-400\/40]="!isScrolled()"
+        [class.bg-zinc-950\/90]="isScrolled() && isDark()"
+        [class.bg-emerald-600]="isScrolled() && !isDark()"
+        [class.hover:bg-emerald-500]="isScrolled() && !isDark()"
+        [class.hover:bg-emerald-600\/90]="isScrolled() && isDark()"
+        [class.border-emerald-500\/50]="isScrolled()"
+      >
+        <span class="text-white font-bold tracking-wide">Hire Me</span>
+        
+        <!-- Double-Arrow Glyph Animation Container -->
+        <span class="arrow-glyph-box relative overflow-hidden w-4 h-4 inline-flex items-center justify-center text-white">
+          <!-- Primary Arrow (Flies out top-right) -->
+          <svg class="primary-arrow w-3.5 h-3.5 text-white transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[140%] group-hover:-translate-y-[140%]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="7 7 17 7 17 17"/>
+          </svg>
+          <!-- Clone Arrow (Enters from bottom-left to center) -->
+          <svg class="clone-arrow w-3.5 h-3.5 text-white absolute -translate-x-[140%] translate-y-[140%] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0 group-hover:translate-y-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="7 7 17 7 17 17"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- Floating Back-to-Top Button with Circular Progress / Loading Ring -->
+<div
+  id="center-top-btn"
+  class="fixed bottom-6 right-6 z-[60] transition-all duration-300"
+  [ngClass]="showTopBtn() ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none translate-y-4'"
+>
+  <button
+    (click)="scrollToTop()"
+    type="button"
+    aria-label="Back to top"
+    class="relative w-12 h-12 rounded-full border backdrop-blur-md flex items-center justify-center hover:scale-110 transition-all cursor-pointer group"
+    [ngClass]="isDark() ? 'bg-zinc-950/90 border-white/10 hover:border-emerald-500/60 shadow-[0_0_25px_rgba(0,0,0,0.8),0_0_15px_rgba(16,185,129,0.2)]' : 'bg-white/95 border-slate-200 hover:border-emerald-500 shadow-[0_8px_30px_rgba(0,0,0,0.12),0_0_15px_rgba(16,185,129,0.2)]'"
+  >
+    <!-- SVG Circular Progress / Loading Ring -->
+    <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 48 48">
+      <!-- Background Track Circle -->
+      <circle
+        cx="24"
+        cy="24"
+        r="20"
+        fill="none"
+        [attr.stroke]="isDark() ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)'"
+        stroke-width="2.5"
+      />
+      <!-- Active Progress Circle -->
+      <circle
+        cx="24"
+        cy="24"
+        r="20"
+        fill="none"
+        stroke="#10b981"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-dasharray="125.66"
+        [style.strokeDashoffset]="125.66 - (scrollProgress() * 125.66) / 100"
+        class="transition-all duration-150 ease-out"
+      />
+    </svg>
+
+    <!-- Up Arrow Icon -->
+    <svg class="w-4 h-4 text-emerald-500 group-hover:-translate-y-0.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+</div>

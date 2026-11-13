@@ -1,0 +1,125 @@
+:host {
+  display: block;
+}
+
+/* Logo P in Box Styling */
+.logo-p-box {
+  user-select: none;
+  font-family: 'Fira Code', monospace;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Header Morph States - No border to prevent flash */
+.header-default {
+  height: 102px;
+  background: transparent;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.header-scrolled {
+  height: 68px;
+  background: transparent;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Capsule Morphing: Center Pod only */
+.nav-center-pod {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0);
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: background-color, border-color, box-shadow;
+}
+
+.capsule-default {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0);
+  box-shadow: none;
+}
+
+.capsule-scrolled {
+  background: rgba(14, 14, 18, 0.78);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Light Mode Scrolled Center Capsule */
+.capsule-scrolled-light {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* 2px Accent Underline with Center Scale Expansion */
+.nav-anchor {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.accent-underline {
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #10b981;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+  border-radius: 9999px;
+}
+
+.nav-anchor:hover .accent-underline,
+.nav-anchor:focus-visible .accent-underline {
+  transform: scaleX(1);
+}
+
+/* Theme Toggle Button Hover Physics */
+.theme-toggle-btn {
+  will-change: transform;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.08);
+}
+
+/* CTA Double-Arrow Glyph Animation Box */
+.arrow-glyph-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+}
+
+.primary-arrow,
+.clone-arrow {
+  will-change: transform;
+}
+
+/* CTA Capsule Hover Glow - Text remains pure white at all times */
+.cta-capsule-btn {
+  position: relative;
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-capsule-btn * {
+  color: #ffffff !important;
+}
+
+.cta-capsule-btn:hover {
+  box-shadow: 0 8px 26px rgba(16, 185, 129, 0.45);
+  transform: translateY(-1px);
+}

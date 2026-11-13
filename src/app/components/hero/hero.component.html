@@ -1,0 +1,256 @@
+<section
+  #heroSection
+  id="hero-pinned-viewport"
+  class="relative w-full h-full overflow-hidden bg-black text-white flex flex-col justify-between select-none"
+>
+  <!-- Background Image & Ambient Wrapper (Target of scale: 1.0 -> 0.94 and border-radius: 0 -> 24px) -->
+  <div
+    id="hero-video-wrapper"
+    class="absolute inset-0 w-full h-full overflow-hidden origin-center will-change-transform transition-[border-radius] duration-300 pointer-events-none z-0"
+  >
+    <!-- Cinematic Ambient Image Background (Enhanced visibility with luxury depth treatment) -->
+    <img
+      #bgImage
+      id="hero-bg-image"
+      src="assets/Pankaj.jpeg"
+      alt="Pankaj Saini Background"
+      class="absolute inset-0 w-full h-full object-cover object-top filter brightness-[0.55] contrast-[1.12] saturate-[1.05] will-change-transform scale-105"
+    />
+
+    <!-- Canvas Fallback Mesh for Luxury Particles / Dark Glow (Runs outside Angular zone) -->
+    <canvas #ambientCanvas id="ambient-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-40"></canvas>
+
+    <!-- Ambient Radiance Orbs -->
+    <div class="absolute w-[600px] h-[600px] bg-emerald-500/15 blur-[160px] rounded-full -top-24 left-1/4 pointer-events-none"></div>
+    <div class="absolute w-[500px] h-[500px] bg-cyan-500/10 blur-[150px] rounded-full bottom-10 right-1/4 pointer-events-none"></div>
+
+    <!-- Gradient Vignette Overlay - subtly balanced so portrait image is nicely visible -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/15 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/50 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-grid opacity-20 pointer-events-none"></div>
+  </div>
+
+  <!-- Multi-Phase Typography Stage (Target of y: 0 -> -100px and opacity: 1 -> 0) -->
+  <div
+    id="hero-content-stage"
+    class="relative z-10 w-full max-w-7xl mx-auto h-full px-6 md:px-12 flex flex-col justify-between pt-20 sm:pt-24 lg:pt-28 pb-6 sm:pb-8 will-change-transform"
+  >
+    <!-- Top Phase Tagline Status Pill -->
+    <div class="w-full flex items-center justify-between">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-zinc-950/80 border border-emerald-500/30 text-emerald-400 font-mono text-xs shadow-[0_0_20px_rgba(16,185,129,0.2)] backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-medium tracking-wide">Ready for Software Engineering Roles</span>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 text-zinc-400 font-mono text-xs">
+        <span class="text-emerald-400">PANKAJ.SAINI</span>
+        <span>•</span>
+        <span>NOIDA, UP, INDIA</span>
+      </div>
+    </div>
+
+    <!-- Center Stage: 3 Multi-Phase Content Stages -->
+    <div class="relative w-full my-auto min-h-[340px] sm:min-h-[380px] flex items-center justify-center">
+
+      <!-- ================= PHASE 1: Vision & Foundation ================= -->
+      <div
+        class="phase-container phase-1-stage absolute inset-0 w-full flex flex-col lg:flex-row items-center justify-between gap-8"
+        [class.pointer-events-none]="currentPhase() !== 1"
+        [class.opacity-0]="currentPhase() !== 1"
+        [class.opacity-100]="currentPhase() === 1"
+      >
+        <div class="max-w-2xl text-left space-y-6">
+          <h1 class="phase-1-headline text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
+            I'm <span class="text-white">Pankaj Saini</span>,<br>
+            a <span class="text-gradient">Full Stack Developer.</span>
+          </h1>
+
+          <p class="phase-1-sub text-zinc-300 text-sm sm:text-base leading-relaxed max-w-xl">
+            Crafting production-grade architectures bridging high-velocity Angular & React interfaces with resilient NestJS & Express backend microservices.
+          </p>
+
+          <div class="phase-1-actions pt-2 flex items-center gap-4">
+            <button
+              (click)="onLiftCurtain()"
+              type="button"
+              class="btn-glow px-6 py-3.5 rounded-full bg-emerald-500 text-zinc-950 font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-2.5 hover:bg-emerald-400 transition-all cursor-pointer shadow-lg shadow-emerald-500/25 active:scale-95"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>Explore Portfolio</span>
+            </button>
+
+            <a
+              href="assets/Pankaj_Saini_Resume.pdf"
+              download="Pankaj_Saini_Resume.pdf"
+              target="_blank"
+              class="px-5 py-3.5 rounded-full bg-zinc-900/80 border border-zinc-700/80 hover:border-emerald-500/50 text-zinc-300 hover:text-white font-mono text-xs transition-colors flex items-center gap-2 backdrop-blur-md"
+            >
+              <svg class="icon-svg w-3.5 h-3.5" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>Resume.pdf</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual: Mini Portrait Badge Card -->
+        <div class="phase-1-portrait hidden lg:flex items-center justify-center shrink-0">
+          <div class="relative w-[320px] h-[380px] rounded-3xl overflow-hidden border border-white/15 bg-gradient-to-b from-zinc-900/60 via-zinc-950 to-black p-2.5 shadow-2xl group">
+            <img
+              src="assets/Pankaj.jpeg"
+              alt="Pankaj Saini"
+              class="w-full h-full object-cover object-top rounded-2xl filter contrast-[1.05] brightness-[0.98] group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent pointer-events-none rounded-2xl"></div>
+            <div class="absolute bottom-5 inset-x-5 p-3 rounded-xl bg-zinc-950/85 border border-white/10 backdrop-blur-xl flex items-center justify-between">
+              <div>
+                <p class="text-[9px] font-mono text-zinc-400">Current Role</p>
+                <p class="text-xs font-bold text-white">Software Engineer</p>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Mathesis Labs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PHASE 2: Masked Kinetic Word Slide ================= -->
+      <div
+        class="phase-container phase-2-stage absolute inset-0 w-full flex flex-col justify-center text-left space-y-6"
+        [class.pointer-events-none]="currentPhase() !== 2"
+        [class.opacity-0]="currentPhase() !== 2"
+        [class.opacity-100]="currentPhase() === 2"
+      >
+        <!-- Masked Kinetic Lines -->
+        <div class="space-y-1.5 font-extrabold tracking-tight text-white leading-none">
+          <div class="kinetic-mask overflow-hidden py-1">
+            <div class="kinetic-line text-3xl sm:text-5xl lg:text-7xl uppercase text-white font-black">
+              Engineering High-Velocity
+            </div>
+          </div>
+          <div class="kinetic-mask overflow-hidden py-1">
+            <div class="kinetic-line text-3xl sm:text-5xl lg:text-7xl uppercase text-gradient font-black">
+              Enterprise Ecosystems
+            </div>
+          </div>
+          <div class="kinetic-mask overflow-hidden py-1">
+            <div class="kinetic-line text-2xl sm:text-4xl lg:text-5xl uppercase font-mono text-cyan-300 font-bold">
+              Angular • React • NestJS • Node
+            </div>
+          </div>
+        </div>
+
+        <div class="phase-2-tags flex flex-wrap gap-3 pt-2">
+          <span class="phase-2-pill px-3.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-900/80 border border-white/10 text-emerald-300 backdrop-blur-md">MongoDB Atlas</span>
+          <span class="phase-2-pill px-3.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-900/80 border border-white/10 text-cyan-300 backdrop-blur-md">REST & Microservices</span>
+          <span class="phase-2-pill px-3.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-900/80 border border-white/10 text-blue-300 backdrop-blur-md">React Native</span>
+          <span class="phase-2-pill px-3.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-900/80 border border-white/10 text-zinc-300 backdrop-blur-md">Distributed Systems</span>
+        </div>
+      </div>
+
+      <!-- ================= PHASE 3: Focus Expansion Headline ================= -->
+      <div
+        class="phase-container phase-3-stage absolute inset-0 w-full flex flex-col justify-center text-center items-center space-y-6"
+        [class.pointer-events-none]="currentPhase() !== 3"
+        [class.opacity-0]="currentPhase() !== 3"
+        [class.opacity-100]="currentPhase() === 3"
+      >
+        <div class="phase-3-pill inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900/80 border border-emerald-500/30 text-emerald-400 font-mono text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Phase 03 / Production Systems</span>
+        </div>
+
+        <h2 class="focus-headline text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white uppercase max-w-4xl">
+          Deploying Scalable <span class="text-gradient">Real-World Software</span>
+        </h2>
+
+        <p class="cascading-sub text-zinc-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+          From multi-tenant FinTech engines (<span class="text-cyan-300 font-medium">EMI Setu</span>) and enterprise ERPs (<span class="text-amber-300 font-medium">AEW</span>) to daily sprint productivity portals (<span class="text-purple-300 font-medium">DevTrack</span>).
+        </p>
+
+        <div class="phase-3-actions pt-4 flex flex-col sm:flex-row items-center gap-4">
+          <button
+            (click)="onLiftCurtain()"
+            type="button"
+            class="btn-glow px-8 py-4 rounded-full bg-emerald-500 text-zinc-950 font-mono font-extrabold text-xs uppercase tracking-wider flex items-center gap-3 hover:bg-emerald-400 transition-all cursor-pointer shadow-xl shadow-emerald-500/30 hover:scale-105"
+          >
+            <span>Execute Portfolio Stage</span>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Controls: Synchronized Progress Indicators (GPU-Accelerated) -->
+    <div id="hero-bottom-controls" class="w-full flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+      
+      <!-- Phase Step Indicators (Clickable to switch, progress synchronized) -->
+      <div class="flex items-center gap-4 w-full sm:w-auto">
+        <!-- Step 1 -->
+        <button
+          (click)="setPhase(1)"
+          type="button"
+          class="flex-1 sm:flex-none cursor-pointer text-left focus:outline-none group"
+          aria-label="Switch to Phase 1"
+        >
+          <div class="w-24 sm:w-32 h-1 bg-zinc-800 rounded-full overflow-hidden relative">
+            <div
+              class="h-full rounded-full transition-all duration-300"
+              [ngClass]="{
+                'bg-emerald-400 progress-bar-active': currentPhase() === 1,
+                'w-full bg-emerald-500/40': currentPhase() > 1,
+                'w-0': currentPhase() < 1
+              }"
+            ></div>
+          </div>
+        </button>
+
+        <!-- Step 2 -->
+        <button
+          (click)="setPhase(2)"
+          type="button"
+          class="flex-1 sm:flex-none cursor-pointer text-left focus:outline-none group"
+          aria-label="Switch to Phase 2"
+        >
+          <div class="w-24 sm:w-32 h-1 bg-zinc-800 rounded-full overflow-hidden relative">
+            <div
+              class="h-full rounded-full transition-all duration-300"
+              [ngClass]="{
+                'bg-cyan-400 progress-bar-active': currentPhase() === 2,
+                'w-full bg-cyan-500/40': currentPhase() > 2,
+                'w-0': currentPhase() < 2
+              }"
+            ></div>
+          </div>
+        </button>
+
+        <!-- Step 3 -->
+        <button
+          (click)="setPhase(3)"
+          type="button"
+          class="flex-1 sm:flex-none cursor-pointer text-left focus:outline-none group"
+          aria-label="Switch to Phase 3"
+        >
+          <div class="w-24 sm:w-32 h-1 bg-zinc-800 rounded-full overflow-hidden relative">
+            <div
+              class="h-full rounded-full transition-all duration-300"
+              [ngClass]="{
+                'bg-purple-400 progress-bar-active': currentPhase() === 3,
+                'w-0': currentPhase() !== 3
+              }"
+            ></div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Quick Scroll Indicator -->
+      <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>SCROLL FOR CURTAIN REVEAL</span>
+        <svg class="w-3.5 h-3.5 text-emerald-400 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M19 12l-7 7-7-7"/>
+        </svg>
+      </div>
+
+    </div>
+
+  </div>
+</section>
