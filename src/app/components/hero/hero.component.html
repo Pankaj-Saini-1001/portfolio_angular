@@ -33,16 +33,16 @@
   <!-- Multi-Phase Typography Stage (Target of y: 0 -> -100px and opacity: 1 -> 0) -->
   <div
     id="hero-content-stage"
-    class="relative z-10 w-full max-w-7xl mx-auto h-full px-6 md:px-12 flex flex-col justify-between pt-20 sm:pt-24 lg:pt-28 pb-6 sm:pb-8 will-change-transform"
+    class="relative z-10 w-full max-w-7xl mx-auto h-full px-4 sm:px-6 md:px-12 flex flex-col justify-between pt-16 sm:pt-22 lg:pt-28 pb-4 sm:pb-8 will-change-transform"
   >
     <!-- Top Phase Tagline Status Pill -->
-    <div class="w-full flex items-center justify-between">
-      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-zinc-950/80 border border-emerald-500/30 text-emerald-400 font-mono text-xs shadow-[0_0_20px_rgba(16,185,129,0.2)] backdrop-blur-md cursor-pointer hover:scale-105 hover:border-emerald-400/60 transition-all duration-300 group">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span class="hero-status-text font-medium tracking-wide" data-text="Ready for Software Engineering Roles">Ready for Software Engineering Roles</span>
+    <div class="w-full flex items-center justify-between gap-3">
+      <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-zinc-950/80 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] sm:text-xs shadow-[0_0_20px_rgba(16,185,129,0.2)] backdrop-blur-md cursor-pointer hover:scale-105 hover:border-emerald-400/60 transition-all duration-300 group max-w-[calc(100vw-3rem)] sm:max-w-none">
+        <span class="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+        <span class="hero-status-text font-medium tracking-wide truncate" data-text="Ready for Software Engineering Roles">Ready for Software Engineering Roles</span>
       </div>
 
-      <div class="hidden sm:flex items-center gap-2 text-zinc-400 font-mono text-xs cursor-pointer group">
+      <div class="hidden sm:flex items-center gap-2 text-zinc-400 font-mono text-xs cursor-pointer group shrink-0">
         <span class="hero-name-pill text-emerald-400 group-hover:text-cyan-400 transition-colors" data-text="PANKAJ.SAINI">PANKAJ.SAINI</span>
         <span>•</span>
         <span>NOIDA, UP, INDIA</span>
@@ -50,11 +50,11 @@
     </div>
 
     <!-- Center Stage: 3 Multi-Phase Content Stages -->
-    <div class="relative w-full my-auto min-h-[340px] sm:min-h-[380px] flex items-center justify-center">
+    <div class="relative w-full my-auto min-h-[300px] sm:min-h-[360px] lg:min-h-[380px] flex items-center justify-center">
 
       <!-- ================= PHASE 1: Vision & Foundation ================= -->
       <div
-        class="phase-container phase-1-stage absolute inset-0 w-full flex flex-col lg:flex-row items-center justify-between gap-8"
+        class="phase-container phase-1-stage absolute inset-0 w-full flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8"
         [class.pointer-events-none]="currentPhase() !== 1"
         [class.opacity-0]="currentPhase() !== 1"
         [class.opacity-100]="currentPhase() === 1"
@@ -65,17 +65,17 @@
             a <span class="text-gradient">Full Stack Developer.</span><span class="inline-block w-2 sm:w-2.5 h-6 sm:h-11 bg-emerald-400 ml-2 animate-pulse align-middle rounded-sm shadow-[0_0_12px_#10b981]"></span>
           </h1>
 
-          <p class="phase-1-sub text-zinc-300 text-sm sm:text-base leading-relaxed max-w-xl">
+          <p class="phase-1-sub text-zinc-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl">
             Crafting production-grade architectures bridging high-velocity Angular & React interfaces with resilient NestJS & Express backend microservices.
           </p>
 
-          <div class="phase-1-actions pt-2 flex items-center gap-4">
+          <div class="phase-1-actions pt-2 sm:pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
             <button
               (click)="onLiftCurtain()"
               type="button"
-              class="btn-glow px-6 py-3.5 rounded-full bg-emerald-500 text-zinc-950 font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-2.5 hover:bg-emerald-400 transition-all cursor-pointer shadow-lg shadow-emerald-500/25 active:scale-95"
+              class="btn-glow px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-emerald-500 text-zinc-950 font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 hover:bg-emerald-400 transition-all cursor-pointer shadow-lg shadow-emerald-500/25 active:scale-95"
             >
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
               <span>Explore Portfolio</span>
             </button>
 
@@ -83,9 +83,9 @@
               href="assets/Pankaj_Saini_Resume.pdf"
               download="Pankaj_Saini_Resume.pdf"
               target="_blank"
-              class="px-5 py-3.5 rounded-full bg-zinc-900/80 border border-zinc-700/80 hover:border-emerald-500/50 text-zinc-300 hover:text-white font-mono text-xs transition-colors flex items-center gap-2 backdrop-blur-md"
+              class="px-5 py-3 sm:py-3.5 rounded-full bg-zinc-900/80 border border-zinc-700/80 hover:border-emerald-500/50 text-zinc-300 hover:text-white font-mono text-xs transition-colors flex items-center justify-center gap-2 backdrop-blur-md"
             >
-              <svg class="icon-svg w-3.5 h-3.5" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <svg class="icon-svg w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span>Resume.pdf</span>
             </a>
           </div>
@@ -93,7 +93,7 @@
 
         <!-- Right Visual: Mini Portrait Badge Card with 3D Cyber HUD & Levitation -->
         <div class="phase-1-portrait hidden lg:flex items-center justify-center shrink-0">
-          <div class="hero-portrait-card relative w-[320px] h-[380px] rounded-3xl p-2.5 cursor-pointer group">
+          <div class="hero-portrait-card relative w-[300px] xl:w-[330px] h-[360px] xl:h-[390px] rounded-3xl p-2.5 cursor-pointer group">
             <!-- Cyber Glow Ambient Aura Ring -->
             <div class="portrait-glow-ring absolute -inset-1 rounded-3xl bg-gradient-to-tr from-emerald-500/35 via-cyan-500/25 to-emerald-400/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
 
@@ -130,66 +130,66 @@
 
       <!-- ================= PHASE 2: Masked Kinetic Word Slide ================= -->
       <div
-        class="phase-container phase-2-stage absolute inset-0 w-full flex flex-col justify-center text-left space-y-6"
+        class="phase-container phase-2-stage absolute inset-0 w-full flex flex-col justify-center text-left space-y-4 sm:space-y-6"
         [class.pointer-events-none]="currentPhase() !== 2"
         [class.opacity-0]="currentPhase() !== 2"
         [class.opacity-100]="currentPhase() === 2"
       >
         <!-- Masked Kinetic Lines -->
-        <div class="space-y-1.5 font-extrabold tracking-tight text-white leading-none">
-          <div class="kinetic-mask overflow-hidden py-1">
-            <div class="kinetic-line text-3xl sm:text-5xl lg:text-7xl uppercase text-white font-black">
+        <div class="space-y-1 font-extrabold tracking-tight text-white leading-none">
+          <div class="kinetic-mask overflow-hidden py-0.5 sm:py-1">
+            <div class="kinetic-line text-2xl sm:text-4xl md:text-5xl lg:text-7xl uppercase text-white font-black">
               Engineering High-Velocity
             </div>
           </div>
-          <div class="kinetic-mask overflow-hidden py-1">
-            <div class="kinetic-line text-3xl sm:text-5xl lg:text-7xl uppercase text-gradient font-black">
+          <div class="kinetic-mask overflow-hidden py-0.5 sm:py-1">
+            <div class="kinetic-line text-2xl sm:text-4xl md:text-5xl lg:text-7xl uppercase text-gradient font-black">
               Enterprise Ecosystems
             </div>
           </div>
-          <div class="kinetic-mask overflow-hidden py-1">
-            <div class="kinetic-line text-2xl sm:text-4xl lg:text-5xl uppercase font-mono text-cyan-300 font-bold">
+          <div class="kinetic-mask overflow-hidden py-0.5 sm:py-1">
+            <div class="kinetic-line text-lg sm:text-2xl md:text-3xl lg:text-5xl uppercase font-mono text-cyan-300 font-bold">
               Angular • React • NestJS • Node
             </div>
           </div>
         </div>
 
-        <div class="phase-2-tags flex flex-wrap gap-3 pt-2">
-          <span class="phase-2-pill px-3.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-900/80 border border-white/10 text-emerald-300 backdrop-blur-md">MongoDB Atlas</span>
-          <span class="phase-2-pill px-3.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-900/80 border border-white/10 text-cyan-300 backdrop-blur-md">REST & Microservices</span>
-          <span class="phase-2-pill px-3.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-900/80 border border-white/10 text-blue-300 backdrop-blur-md">React Native</span>
-          <span class="phase-2-pill px-3.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-900/80 border border-white/10 text-zinc-300 backdrop-blur-md">Distributed Systems</span>
+        <div class="phase-2-tags flex flex-wrap gap-2 sm:gap-3 pt-1 sm:pt-2">
+          <span class="phase-2-pill px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-mono bg-zinc-900/80 border border-white/10 text-emerald-300 backdrop-blur-md">MongoDB Atlas</span>
+          <span class="phase-2-pill px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-mono bg-zinc-900/80 border border-white/10 text-cyan-300 backdrop-blur-md">REST & Microservices</span>
+          <span class="phase-2-pill px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-mono bg-zinc-900/80 border border-white/10 text-blue-300 backdrop-blur-md">React Native</span>
+          <span class="phase-2-pill px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-mono bg-zinc-900/80 border border-white/10 text-zinc-300 backdrop-blur-md">Distributed Systems</span>
         </div>
       </div>
 
       <!-- ================= PHASE 3: Focus Expansion Headline ================= -->
       <div
-        class="phase-container phase-3-stage absolute inset-0 w-full flex flex-col justify-center text-center items-center space-y-6"
+        class="phase-container phase-3-stage absolute inset-0 w-full flex flex-col justify-center text-center items-center space-y-4 sm:space-y-6 px-2 sm:px-0"
         [class.pointer-events-none]="currentPhase() !== 3"
         [class.opacity-0]="currentPhase() !== 3"
         [class.opacity-100]="currentPhase() === 3"
       >
-        <div class="phase-3-pill inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900/80 border border-emerald-500/30 text-emerald-400 font-mono text-xs">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <div class="phase-3-pill inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-zinc-900/80 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] sm:text-xs">
+          <span class="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-emerald-400"></span>
           <span>Phase 03 / Production Systems</span>
         </div>
 
-        <h2 class="focus-headline text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white uppercase max-w-4xl">
+        <h2 class="focus-headline text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight text-white uppercase max-w-4xl">
           Deploying Scalable <span class="text-gradient">Real-World Software</span>
         </h2>
 
-        <p class="cascading-sub text-zinc-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+        <p class="cascading-sub text-zinc-300 text-xs sm:text-sm md:text-base max-w-2xl leading-relaxed">
           From multi-tenant FinTech engines (<span class="text-cyan-300 font-medium">EMI Setu</span>) and enterprise ERPs (<span class="text-amber-300 font-medium">AEW</span>) to daily sprint productivity portals (<span class="text-purple-300 font-medium">DevTrack</span>).
         </p>
 
-        <div class="phase-3-actions pt-4 flex flex-col sm:flex-row items-center gap-4">
+        <div class="phase-3-actions pt-2 sm:pt-4 flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto">
           <button
             (click)="onLiftCurtain()"
             type="button"
-            class="btn-glow px-8 py-4 rounded-full bg-emerald-500 text-zinc-950 font-mono font-extrabold text-xs uppercase tracking-wider flex items-center gap-3 hover:bg-emerald-400 transition-all cursor-pointer shadow-xl shadow-emerald-500/30 hover:scale-105"
+            class="btn-glow w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-emerald-500 text-zinc-950 font-mono font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-3 hover:bg-emerald-400 transition-all cursor-pointer shadow-xl shadow-emerald-500/30 hover:scale-105"
           >
             <span>Execute Portfolio Stage</span>
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
           </button>
         </div>
       </div>
@@ -197,10 +197,10 @@
     </div>
 
     <!-- Bottom Controls: Synchronized Progress Indicators (GPU-Accelerated) -->
-    <div id="hero-bottom-controls" class="w-full flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+    <div id="hero-bottom-controls" class="w-full flex items-center justify-between gap-3 sm:gap-4 pt-2 sm:pt-4">
       
       <!-- Phase Step Indicators (Clickable to switch, progress synchronized) -->
-      <div class="flex items-center gap-4 w-full sm:w-auto">
+      <div class="flex items-center gap-2 sm:gap-4 w-full sm:w-auto justify-center sm:justify-start">
         <!-- Step 1 -->
         <button
           (click)="setPhase(1)"
@@ -208,7 +208,7 @@
           class="flex-1 sm:flex-none cursor-pointer text-left focus:outline-none group"
           aria-label="Switch to Phase 1"
         >
-          <div class="w-24 sm:w-32 h-1 bg-zinc-800 rounded-full overflow-hidden relative">
+          <div class="w-16 sm:w-24 md:w-32 h-1 bg-zinc-800 rounded-full overflow-hidden relative">
             <div
               class="h-full rounded-full transition-all duration-300"
               [ngClass]="{
@@ -227,7 +227,7 @@
           class="flex-1 sm:flex-none cursor-pointer text-left focus:outline-none group"
           aria-label="Switch to Phase 2"
         >
-          <div class="w-24 sm:w-32 h-1 bg-zinc-800 rounded-full overflow-hidden relative">
+          <div class="w-16 sm:w-24 md:w-32 h-1 bg-zinc-800 rounded-full overflow-hidden relative">
             <div
               class="h-full rounded-full transition-all duration-300"
               [ngClass]="{
@@ -246,7 +246,7 @@
           class="flex-1 sm:flex-none cursor-pointer text-left focus:outline-none group"
           aria-label="Switch to Phase 3"
         >
-          <div class="w-24 sm:w-32 h-1 bg-zinc-800 rounded-full overflow-hidden relative">
+          <div class="w-16 sm:w-24 md:w-32 h-1 bg-zinc-800 rounded-full overflow-hidden relative">
             <div
               class="h-full rounded-full transition-all duration-300"
               [ngClass]="{
@@ -259,7 +259,7 @@
       </div>
 
       <!-- Quick Scroll Indicator -->
-      <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+      <div class="hidden sm:flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-zinc-400 shrink-0">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>SCROLL FOR CURTAIN REVEAL</span>
         <svg class="w-3.5 h-3.5 text-emerald-400 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

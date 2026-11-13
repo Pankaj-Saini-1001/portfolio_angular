@@ -97,12 +97,20 @@
   }
 }
 
-/* Hero Shuffling Text Glow & Matrix Aesthetic */
+/* Hero Shuffling Text Glow & Responsive Inline Fit */
 .hero-shuffling-text {
   font-family: inherit;
   display: inline-block;
-  min-width: 280px;
+  min-width: 0;
+  max-width: 100%;
   transition: text-shadow 0.3s ease;
+  word-break: break-word;
+}
+
+@media (min-width: 640px) {
+  .hero-shuffling-text {
+    min-width: 260px;
+  }
 }
 
 .hero-shuffling-text:hover {

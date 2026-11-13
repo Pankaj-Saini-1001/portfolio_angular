@@ -17,9 +17,18 @@ export class NavComponent {
   readonly showTopBtn = signal(false);
   readonly scrollProgress = signal(0);
   readonly isDark = this.themeService.isDark;
+  readonly isMobileMenuOpen = signal(false);
 
   toggleTheme() {
     this.themeService.toggleTheme();
+  }
+
+  toggleMobileMenu() {
+    this.isMobileMenuOpen.update(v => !v);
+  }
+
+  closeMobileMenu() {
+    this.isMobileMenuOpen.set(false);
   }
 
   @HostListener('window:scroll', [])
@@ -36,6 +45,7 @@ export class NavComponent {
   }
 
   scrollToTop() {
+    this.closeMobileMenu();
     if (isPlatformBrowser(this.platformId)) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -43,6 +53,7 @@ export class NavComponent {
 
   scrollToSection(event: Event, sectionId: string) {
     event.preventDefault();
+    this.closeMobileMenu();
     if (isPlatformBrowser(this.platformId)) {
       const el = document.getElementById(sectionId);
       if (el) {

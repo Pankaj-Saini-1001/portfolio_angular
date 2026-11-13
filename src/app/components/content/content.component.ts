@@ -523,17 +523,20 @@ export class ContentComponent implements OnDestroy {
       const transformOrigin = originType === 'center' ? 'center center' : 'left center';
 
       // Dynamically calculate the scale required for the heading to span the full viewport width
-      const headingWidth = heading.offsetWidth || 360;
-      const targetWidth = window.innerWidth * 0.92;
-      const fullWidthScale = Math.min(3.4, Math.max(1.85, targetWidth / headingWidth));
+      const headingWidth = heading.offsetWidth || 300;
+      const targetWidth = window.innerWidth * 0.90;
+      const isMobile = window.innerWidth < 768;
+      const fullWidthScale = isMobile
+        ? Math.min(1.45, Math.max(1.15, targetWidth / Math.max(1, headingWidth)))
+        : Math.min(3.4, Math.max(1.85, targetWidth / Math.max(1, headingWidth)));
 
       gsap.fromTo(
         heading,
         {
           scale: fullWidthScale,
-          letterSpacing: '0.14em',
+          letterSpacing: isMobile ? '0.06em' : '0.14em',
           opacity: 0,
-          filter: 'blur(10px)',
+          filter: 'blur(8px)',
           transformOrigin: transformOrigin
         },
         {
@@ -541,12 +544,13 @@ export class ContentComponent implements OnDestroy {
           letterSpacing: '-0.025em',
           opacity: 1,
           filter: 'blur(0px)',
-          duration: 1.15,
+          duration: isMobile ? 0.9 : 1.15,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: section,
             start: 'top 82%',
-            toggleActions: 'play none none reverse'
+            toggleActions: 'play none none reverse',
+            invalidateOnRefresh: true
           }
         }
       );

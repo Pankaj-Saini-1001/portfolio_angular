@@ -10,19 +10,31 @@
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Header Morph States - No border to prevent flash */
+/* Header Morph States - Responsive Height & Zero Border Flash */
 .header-default {
-  height: 102px;
+  height: 68px;
   background: transparent;
   border: none !important;
   box-shadow: none !important;
 }
 
+@media (min-width: 768px) {
+  .header-default {
+    height: 102px;
+  }
+}
+
 .header-scrolled {
-  height: 68px;
+  height: 56px;
   background: transparent;
   border: none !important;
   box-shadow: none !important;
+}
+
+@media (min-width: 768px) {
+  .header-scrolled {
+    height: 68px;
+  }
 }
 
 /* Capsule Morphing: Center Pod only */
