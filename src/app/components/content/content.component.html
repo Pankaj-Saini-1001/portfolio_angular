@@ -48,19 +48,34 @@
   <!-- ==================== EXPERIENCE TRAJECTORY ==================== -->
   <section id="experience" class="py-20 px-6 max-w-5xl mx-auto border-t border-zinc-900 section-experience">
     <div class="mb-14 section-header">
-      <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full mb-3 border border-emerald-500/20">
-        <svg class="icon-svg w-3.5 h-3.5" viewBox="0 0 24 24">
+      <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full mb-3 border border-emerald-500/20 cursor-pointer group hover:border-emerald-400/50 transition-all">
+        <svg class="icon-svg w-3.5 h-3.5 group-hover:rotate-45 transition-transform" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="3"/>
           <line x1="3" x2="9" y1="12" y2="12"/>
           <line x1="15" x2="21" y1="12" y2="12"/>
         </svg>
-        <span>~/career-trajectory</span>
+        <span class="scramble-text" data-text="~/career-trajectory">~/career-trajectory</span>
       </div>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Experience Trajectory</h2>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight section-zoom-heading origin-left" data-origin="left">Experience Trajectory</h2>
     </div>
 
     <div class="space-y-10 relative">
-      <div class="timeline-line absolute left-4 md:left-[220px] top-4 bottom-4 w-px bg-zinc-800"></div>
+      <!-- Background Guide Track -->
+      <div class="timeline-line-bg absolute left-4 md:left-[220px] top-4 bottom-4 w-0.5 bg-zinc-800/80 rounded-full"></div>
+
+      <!-- Glowing Animated Beam SVG Line Drawing While Scrolling -->
+      <svg class="timeline-svg absolute left-[15px] md:left-[219px] top-4 bottom-4 w-2 h-full overflow-visible pointer-events-none z-10">
+        <line x1="1" y1="0" x2="1" y2="100%" class="timeline-svg-line" stroke="url(#timelineGradient)" stroke-width="2.5" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="timelineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#10b981"/>
+            <stop offset="50%" stop-color="#06b6d4"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <!-- Laser Tracer Head that travels along the line while scrolling -->
+      <div class="timeline-tracer absolute left-[11px] md:left-[215px] top-4 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_12px_#06b6d4,0_0_24px_#10b981] z-20 pointer-events-none"></div>
 
       <!-- 1. Full-time: Feb 2025 - Present -->
       <div class="relative flex flex-col md:flex-row gap-6 md:gap-10 pl-12 md:pl-0 timeline-node">
@@ -147,11 +162,11 @@
   <section id="projects" class="py-20 px-6 max-w-7xl mx-auto border-t border-zinc-900 section-projects">
     <div class="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-4 section-header">
       <div>
-        <div class="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full mb-3 border border-cyan-500/20">
-          <svg class="icon-svg w-3.5 h-3.5" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg>
-          <span>~/production-architectures</span>
+        <div class="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full mb-3 border border-cyan-500/20 cursor-pointer group hover:border-cyan-400/50 transition-all">
+          <svg class="icon-svg w-3.5 h-3.5 group-hover:rotate-45 transition-transform" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg>
+          <span class="scramble-text" data-text="~/production-architectures">~/production-architectures</span>
         </div>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Engineered Solutions</h2>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight section-zoom-heading origin-left" data-origin="left">Engineered Solutions</h2>
       </div>
       <p class="text-zinc-500 text-xs font-mono">Live commercial platforms, FinTech SaaS, and business software</p>
     </div>
@@ -265,11 +280,11 @@
   <!-- ==================== TECH STACK MATRIX (SINGLE ROW) ==================== -->
   <section id="stack" class="py-20 px-6 max-w-7xl mx-auto border-t border-zinc-900 section-stack">
     <div class="mb-14 text-center section-header">
-      <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full mb-3 border border-emerald-500/20">
-        <svg class="icon-svg w-3.5 h-3.5" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-        <span>~/skills --matrix</span>
+      <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full mb-3 border border-emerald-500/20 cursor-pointer group hover:border-emerald-400/50 transition-all">
+        <svg class="icon-svg w-3.5 h-3.5 group-hover:rotate-45 transition-transform" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span class="scramble-text" data-text="~/skills --matrix">~/skills --matrix</span>
       </div>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Technical Mastery</h2>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight section-zoom-heading origin-center" data-origin="center">Technical Mastery</h2>
       <p class="text-zinc-500 text-xs font-mono mt-2">Core expertise across clients, backends, databases, and tooling</p>
     </div>
 
@@ -443,50 +458,71 @@
   </section>
 
   <!-- ==================== STAGE REVEAL FOOTER ==================== -->
-  <footer class="portfolio-footer relative py-16 px-6 overflow-hidden transition-colors duration-400 border-t">
-    <div class="footer-orb absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-32 blur-[100px] pointer-events-none"></div>
+  <footer class="portfolio-footer relative py-16 px-6 overflow-hidden transition-colors duration-400 border-t border-zinc-800/80">
+    <div class="footer-orb absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-36 bg-emerald-500/10 blur-[120px] pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 relative z-10">
-      <div class="text-center md:text-left space-y-2">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 relative z-10 footer-main-row">
+      <div class="text-center md:text-left space-y-2 footer-brand-col">
         <button
           (click)="scrollToTop()"
           type="button"
-          class="footer-brand-btn text-2xl font-bold tracking-tight flex items-center justify-center md:justify-start gap-2 hover:text-emerald-400 transition-colors cursor-pointer group"
+          class="footer-brand-btn text-2xl font-bold tracking-tight flex items-center justify-center md:justify-start gap-2.5 hover:text-emerald-400 transition-all cursor-pointer group"
         >
-          <svg class="icon-svg w-6 h-6 text-emerald-400 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          <span class="footer-brand-name">Pankaj Saini</span>
+          <div class="footer-brand-icon w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-115 group-hover:rotate-6 group-hover:bg-emerald-500/20 group-hover:border-emerald-400 transition-all duration-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+            <svg class="icon-svg w-5 h-5 text-emerald-400" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <span class="footer-brand-name font-mono">Pankaj Saini</span>
         </button>
-        <p class="footer-bio-text text-xs font-mono max-w-sm">
+        <p class="footer-bio-text text-xs font-mono max-w-sm text-zinc-400">
           Full Stack Software Developer • Building high-availability platforms in Noida, UP, India.
         </p>
       </div>
 
-      <!-- Footer Socials -->
-      <div class="flex items-center gap-3">
-        <a href="mailto:mrpankajsaini1001@gmail.com" class="footer-social-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all hover:scale-105" title="Direct Email">
-          <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <!-- Footer Socials with Interactive Cyber Glows -->
+      <div class="footer-social-cluster flex items-center gap-3.5">
+        <a
+          href="mailto:mrpankajsaini1001@gmail.com"
+          class="footer-social-btn footer-email-btn w-11 h-11 rounded-xl bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/60 hover:bg-zinc-800 flex items-center justify-center transition-all group"
+          title="Direct Email: mrpankajsaini1001@gmail.com"
+        >
+          <svg class="icon-svg w-5 h-5 transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </a>
-        <a href="https://github.com/Pankaj-Saini-1001" target="_blank" rel="noopener noreferrer" class="footer-social-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all hover:scale-105" title="GitHub">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+        <a
+          href="https://github.com/Pankaj-Saini-1001"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-social-btn footer-github-btn w-11 h-11 rounded-xl bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-white hover:border-purple-500/60 hover:bg-zinc-800 flex items-center justify-center transition-all group"
+          title="GitHub: Pankaj-Saini-1001"
+        >
+          <svg class="w-5 h-5 fill-current transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6" viewBox="0 0 24 24">
             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
           </svg>
         </a>
-        <a href="https://www.linkedin.com/in/pankaj-saini-1505271b7/" target="_blank" rel="noopener noreferrer" class="footer-social-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all hover:scale-105" title="LinkedIn">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+        <a
+          href="https://www.linkedin.com/in/pankaj-saini-1505271b7/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-social-btn footer-linkedin-btn w-11 h-11 rounded-xl bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-cyan-400 hover:border-cyan-500/60 hover:bg-zinc-800 flex items-center justify-center transition-all group"
+          title="LinkedIn: Pankaj Saini"
+        >
+          <svg class="w-5 h-5 fill-current transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6" viewBox="0 0 24 24">
             <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
           </svg>
         </a>
       </div>
     </div>
 
-    <div class="footer-bottom-bar max-w-7xl mx-auto mt-12 pt-6 border-t flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono gap-4">
-      <div>© 2026 Pankaj Saini. All systems operational.</div>
-      <div class="flex flex-wrap gap-4 justify-center">
-        <span class="hover:text-emerald-500 transition-colors">Angular</span> • 
-        <span class="hover:text-emerald-500 transition-colors">NestJS</span> • 
-        <span class="hover:text-emerald-500 transition-colors">React</span> • 
-        <span class="hover:text-emerald-500 transition-colors">React Native</span> • 
-        <span class="hover:text-emerald-500 transition-colors">MongoDB</span>
+    <div class="footer-bottom-bar max-w-7xl mx-auto mt-12 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono gap-4 text-zinc-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10b981]"></span>
+        <span>© 2026 Pankaj Saini. All systems operational.</span>
+      </div>
+      <div class="footer-tech-pills flex flex-wrap gap-2.5 justify-center">
+        <span class="footer-tech-tag px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/50 hover:-translate-y-1 transition-all cursor-pointer font-mono text-[11px]">Angular</span>
+        <span class="footer-tech-tag px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/50 hover:-translate-y-1 transition-all cursor-pointer font-mono text-[11px]">NestJS</span>
+        <span class="footer-tech-tag px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-cyan-400 hover:border-cyan-500/50 hover:-translate-y-1 transition-all cursor-pointer font-mono text-[11px]">React</span>
+        <span class="footer-tech-tag px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-blue-400 hover:border-blue-500/50 hover:-translate-y-1 transition-all cursor-pointer font-mono text-[11px]">React Native</span>
+        <span class="footer-tech-tag px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/50 hover:-translate-y-1 transition-all cursor-pointer font-mono text-[11px]">MongoDB</span>
       </div>
     </div>
   </footer>

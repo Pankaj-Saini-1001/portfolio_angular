@@ -16,91 +16,249 @@
   transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* Stat card glow effect */
+/* ========================================================================= */
+/* JUMPING BOX & INTERACTIVE 3D CARDS PHYSICS                                */
+/* ========================================================================= */
+
+/* Stat Card - Spring Jumping Box */
 .stat-card {
   position: relative;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
 }
 
 .stat-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.2);
+  transform: translateY(-10px) scale(1.025);
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.25), 0 0 25px rgba(16, 185, 129, 0.15);
 }
 
 .stat-glow {
   position: absolute;
   top: 0;
   right: 0;
-  width: 100px;
-  height: 100px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
   pointer-events: none;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s ease, transform 0.4s ease;
   opacity: 0.5;
 }
 
 .stat-card:hover .stat-glow {
   opacity: 1;
+  transform: scale(1.25);
 }
 
-/* Timeline Styling */
-.timeline-line {
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.6) 0%, rgba(39, 39, 42, 0.8) 100%);
+/* Timeline SVG Glowing Beam Line */
+.timeline-svg-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.7));
+  will-change: stroke-dashoffset;
+}
+
+.timeline-tracer {
+  will-change: transform;
+  transition: box-shadow 0.3s ease;
 }
 
 .timeline-dot {
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.9);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .timeline-node {
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-node:hover .timeline-dot {
+  transform: scale(1.4);
 }
 
 .timeline-node:hover .timeline-dot-inactive {
   background-color: #06b6d4;
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.7);
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.8);
+  transform: scale(1.3);
 }
 
-/* Project and Solution Cards */
+/* Project and Solution Cards - 3D Perspective Tilt & Spotlight Glow */
 .solution-card {
   position: relative;
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.solution-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(16, 185, 129, 0.12), transparent 45%);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.solution-card:hover::before {
+  opacity: 1;
 }
 
 .solution-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(16, 185, 129, 0.15);
 }
 
+/* Animated Border Top Shimmer on Hover */
+.solution-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #10b981, #06b6d4, transparent);
+  transform: translateX(-100%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.solution-card:hover::after {
+  transform: translateX(100%);
+}
+
+/* Jumping Tech Badges */
 .tech-badge {
-  transition: all 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.25s ease, box-shadow 0.25s ease;
+  display: inline-flex;
+  align-items: center;
 }
 
 .tech-badge:hover {
-  border-color: rgba(16, 185, 129, 0.5);
-  transform: translateY(-1px);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.65);
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 8px 16px -4px rgba(16, 185, 129, 0.35);
 }
 
-/* Skill pills in Tech Stack */
+/* Section Zoom-In Heading from Full Screen Width to Actual Width */
+.section-zoom-heading {
+  display: inline-block;
+  will-change: transform, opacity, filter, letter-spacing;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Stack Cards Jumping Box & Deep Tech Shimmer */
+.stack-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.stack-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #10b981, #06b6d4, transparent);
+  transform: translateX(-100%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.stack-card:hover::after {
+  transform: translateX(100%);
+}
+
+.stack-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8), 0 0 25px rgba(16, 185, 129, 0.18);
+}
+
+.stack-card:hover .w-9.h-9 {
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Enhanced Skill Pills with Magnetic Slide */
 .skill-pill {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  border-left: 2px solid transparent;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .skill-pill:hover {
-  transform: translateX(4px);
-  background: rgba(24, 24, 27, 0.9);
+  transform: translateX(6px) scale(1.02);
+  background: rgba(24, 24, 27, 0.95);
+  border-left-color: #10b981;
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.5), 0 0 12px rgba(16, 185, 129, 0.15);
 }
 
-/* Footer social buttons */
+/* Terminal Scramble Text Hover */
+.scramble-text {
+  position: relative;
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+}
+
+/* ========================================================================= */
+/* FOOTER TEXT, LOGO & SOCIAL ICONS ANIMATIONS                               */
+/* ========================================================================= */
+
+.footer-brand-btn:hover .footer-brand-icon {
+  transform: scale(1.15) rotate(6deg);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+}
+
+.footer-brand-btn:hover .footer-brand-name {
+  color: #34d399;
+  text-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+}
+
+/* Footer Social Buttons - Interactive Spring Pop & Neon Glow */
 .footer-social-btn {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  will-change: transform;
 }
 
-.footer-social-btn:hover {
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+.footer-email-btn:hover {
+  transform: translateY(-6px) scale(1.12);
+  border-color: #10b981 !important;
+  color: #10b981 !important;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.5), 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+.footer-github-btn:hover {
+  transform: translateY(-6px) scale(1.12);
+  border-color: #a855f7 !important;
+  color: #f4f4f5 !important;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.5), 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+.footer-linkedin-btn:hover {
+  transform: translateY(-6px) scale(1.12);
+  border-color: #06b6d4 !important;
+  color: #06b6d4 !important;
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.5), 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* Footer Tech Tags */
+.footer-tech-tag {
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.footer-tech-tag:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 6px 14px -3px rgba(16, 185, 129, 0.3);
 }
 
 /* ========================================================================= */
