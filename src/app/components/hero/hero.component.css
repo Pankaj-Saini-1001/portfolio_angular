@@ -1,118 +1,49 @@
-:host {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+:host{display:block}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 44%,var(--glow),transparent 49%);border-bottom:1px solid var(--rule)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent 22%,#000 90%);opacity:.46}
+.intro{position:relative;display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:7%;padding-block:clamp(68px,7.3vw,124px)}
+.availability{display:flex;gap:12px;align-items:center}
+i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px var(--glow)}
+h1{font-size:clamp(54px,7.5vw,100px);letter-spacing:-.055em;line-height:1.05;margin:25px 0 10px}
+h1 span,.role{color:var(--mint)}
+.role{font-size:clamp(23px,2.65vw,36px);line-height:1.2;font-weight:550;letter-spacing:-.04em}
+.introtext{margin:25px 0 30px;max-width:555px;font-size:clamp(16px,1.35vw,19px)}
+.social{margin-top:26px}
+figure{margin:0;width:94%;max-width:363px;justify-self:center;position:relative}
+.portrait{position:relative;aspect-ratio: .94;isolation:isolate;background:linear-gradient(145deg,#e0f8ec,#7cccb9);border-radius:50% 50% 16px 16px;box-shadow:0 20px 45px #0002}
+.portrait:after{content:"";position:absolute;inset:-14px;border:1px solid var(--mint);opacity:.4;border-radius:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;mix-blend-mode:multiply;filter:grayscale(1)}
+figcaption{margin-top:29px;display:flex;justify-content:space-between;font:12px monospace;color:var(--muted)}
+@media(max-width:780px){.intro{display:flex;flex-direction:column;gap:36px;align-items:start;padding-block:45px}figure{order:-1;width:112px;margin-left:7px}.portrait:after{inset:-6px}figcaption{display:none}h1{font-size:clamp(42px,13vw,75px);margin-top:17px}.role{font-size:clamp(19px,5.8vw,30px)}.introtext{margin:18px 0 22px}.social{margin-top:20px}}
+.hero{isolation:isolate;display:flex;flex-direction:column;min-height:calc(100svh - 74px)}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mix-blend-mode:screen;mask-image:linear-gradient(95deg,#0003 5%,#0004 39%,#000 78%)}
+:host-context([data-theme=light]) video{mix-blend-mode:multiply;filter:invert(1) hue-rotate(165deg)}
+.intro{padding-block:clamp(46px,7vh,110px);flex:1}
+.story{display:grid}
+.story>div{grid-area:1/1;visibility:hidden}
+.story>.active{visibility:visible}
+.controls,.phases,.phases button,.controls a{display:flex;align-items:center;gap:12px}
+.controls{position:relative;justify-content:space-between;padding-bottom:24px;color:var(--muted);font:13px Consolas,monospace}
+.phases button{font:inherit;cursor:pointer;border:none;background:transparent;color:inherit;padding:0 4px;height:44px}
+.phases button:hover,.phases [aria-pressed=true],.controls a span,.controls a:hover{color:var(--mint)}
+.rail{width:0;overflow:hidden;height:2px;background:var(--rule);transition:width .4s}
+[aria-pressed=true] .rail{width:64px}
+.progress{display:block;height:100%;background:var(--mint);transform-origin:left}
+.phases .pause{border-radius:50%;border:1px solid var(--rule);width:38px;height:38px;justify-content:center;background:var(--panel)}
+.controls a span{font-size:22px}
+.hero:not(.paused) i{animation:beacon 2.4s infinite}
+.hero:not(.paused) .controls a span{animation:bob 1.5s infinite alternate ease-in-out}
+@keyframes beacon{to{box-shadow:0 0 0 13px transparent}}
+@keyframes bob{to{transform:translateY(6px)}}
+@media(max-width:780px){
+.hero{min-height:calc(100svh - 64px)}
+.intro{justify-content:center;padding-block:36px 22px;gap:26px}
+video{mask-image:linear-gradient(#000 0%,#000a 23%,#0002 50%,#0003)}
+.controls{padding-bottom:16px}.controls a{font-size:0;gap:0;width:40px;justify-content:center}
+.phases{gap:7px}.phases button{gap:6px}
 }
 
-/* Video Wrapper Transition */
-#hero-video-wrapper {
-  will-change: transform, border-radius;
-  transform-origin: center center;
-}
 
-#hero-bg-image,
-#hero-bg-video {
-  will-change: transform;
-  transform-origin: center center;
-}
-
-/* Phase Container Overlay */
-.phase-container {
-  will-change: transform, opacity;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Kinetic Line Masks for Phase 2 */
-.kinetic-mask {
-  display: block;
-  overflow: hidden;
-}
-
-.kinetic-line {
-  will-change: transform, opacity;
-  display: block;
-}
-
-/* Focus Expansion Headline for Phase 3 */
-.focus-headline {
-  will-change: letter-spacing, opacity, transform;
-}
-
-/* GPU-Accelerated Smooth Progress Bar Keyframe */
-@keyframes progressFill {
-  0% {
-    width: 0%;
-  }
-  100% {
-    width: 100%;
-  }
-}
-
-.progress-bar-active {
-  animation: progressFill 5.5s linear forwards;
-  will-change: width;
-}
-
-/* Ambient glow breathing */
-@keyframes ambientBreath {
-  0%, 100% {
-    transform: scale(1) translate(0, 0);
-    opacity: 0.15;
-  }
-  50% {
-    transform: scale(1.15) translate(20px, -15px);
-    opacity: 0.25;
-  }
-}
-
-/* ========================================================================= */
-/* HERO 3D PORTRAIT CARD & HOVER HUD EFFECTS                                 */
-/* ========================================================================= */
-
-.hero-portrait-card {
-  transform-style: preserve-3d;
-  perspective: 1000px;
-  will-change: transform;
-  transition: box-shadow 0.4s ease;
-}
-
-.hero-portrait-card:hover {
-  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.95), 0 0 35px rgba(16, 185, 129, 0.35);
-}
-
-.portrait-glow-ring {
-  will-change: opacity, transform;
-  animation: portraitAuraPulse 4s ease-in-out infinite alternate;
-}
-
-@keyframes portraitAuraPulse {
-  0% {
-    transform: scale(0.98);
-    opacity: 0.65;
-  }
-  100% {
-    transform: scale(1.04);
-    opacity: 0.95;
-  }
-}
-
-/* Hero Shuffling Text Glow & Responsive Inline Fit */
-.hero-shuffling-text {
-  font-family: inherit;
-  display: inline-block;
-  min-width: 0;
-  max-width: 100%;
-  transition: text-shadow 0.3s ease;
-  word-break: break-word;
-}
-
-@media (min-width: 640px) {
-  .hero-shuffling-text {
-    min-width: 260px;
-  }
-}
-
-.hero-shuffling-text:hover {
-  text-shadow: 0 0 20px rgba(16, 185, 129, 0.6), 0 0 40px rgba(6, 182, 212, 0.4);
-}
+.role{white-space:nowrap;font-size:clamp(19px,2.4vw,34px)}
+@media(max-width:780px){.role{font-size:min(5.35vw,30px)}}
+.copy,.story,.story>div{min-width:0}.role{overflow:hidden}@media(max-width:780px){.copy{width:100%}}
