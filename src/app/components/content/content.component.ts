@@ -11,7 +11,7 @@ export class ContentComponent {
   readonly projects = [
     {
       id: 'medhant', name: 'Medhant', kind: 'Healthcare · Company product',
-      description: 'Dental practice software used by 50+ clinics in India. I built billing, inventory and multi-clinic features across the web interface and API.',
+      description: 'I built billing, inventory and multi-clinic features across the web interface and API.',
       stack: ['Angular', 'NestJS', 'MongoDB'],
       question: 'How can a clinic accept a partial payment for one step of a treatment plan?',
       answer: 'I linked payments to individual treatment steps and built the Angular screens and NestJS logic for partial payments and voiding bills. I also worked on appointment slot availability and the patient app’s login flow and APIs.',
